@@ -30,7 +30,7 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="top">
       <a class="wordmark" href="index.html" aria-label="The Natural Inquiry home">
         <span class="wordmark-mark" aria-hidden="true">N</span>
         <span>The Natural Inquiry</span>
@@ -69,15 +69,58 @@
         </div>
       </header>
 
+      <section class="profile-glance" aria-labelledby="glance-title">
+        <h2 class="eyebrow" id="glance-title">At a glance</h2>
+        <dl class="profile-glance-list">
+          <div>
+            <dt>B.S.</dt>
+            <dd>
+              Biological Sciences, Biomedical Science concentration, University
+              of Alaska Fairbanks <span class="profile-glance-note">Expected May 2029</span>
+            </dd>
+          </div>
+          <div>
+            <dt>A.S.</dt>
+            <dd>
+              General Science <span class="profile-glance-note">Expected Spring 2027</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Research</dt>
+            <dd>
+              <em>Ichthyophonus</em> infection in
+              <a href="research/chinook-salmon.html">Yukon River Chinook salmon</a>,
+              using digital histology and QuPath
+            </dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:crelia@alaska.edu">crelia@alaska.edu</a></dd>
+          </div>
+          <div>
+            <dt>CV</dt>
+            <dd>
+              <a
+                class="profile-download"
+                href="Chloe%20Elia%20-%20CV.pdf"
+                download="Chloe-Elia-CV.pdf"
+              >
+                Download CV <span aria-hidden="true">↓</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <section class="profile-section" aria-labelledby="biography-title">
         <div class="profile-section-label">
           <h2 id="biography-title">Biography</h2>
         </div>
         <div class="profile-section-content">
           <p>
-            An introduction to my academic background, interests in biology and
-            technology, and the experiences and curiosity that shape my approach
-            to scientific research.
+            Undergraduate at the University of Alaska Fairbanks with interests in
+            biology, biomedical science, biotechnology, and the use of technology
+            in scientific research.
           </p>
           <details class="profile-details">
             <summary>Expand biography</summary>
@@ -122,9 +165,9 @@
         </div>
         <div class="profile-section-content">
           <p>
-            An overview of my academic background at the University of Alaska
-            Fairbanks, including my current degree programs, areas of study, and
-            anticipated graduation dates.
+            B.S. Biological Sciences (Biomedical Science) and A.S. General Science
+            at the University of Alaska Fairbanks, expected May 2029 and Spring
+            2027.
           </p>
           <details class="profile-details">
             <summary>Expand education</summary>
@@ -161,9 +204,9 @@
         </div>
         <div class="profile-section-content">
           <p>
-            An exploration of my interests across the biological and natural
-            sciences, from marine life, fungi, and parasites to atmospheric
-            science, biotechnology, and emerging technologies.
+            Marine and aquatic science, mycology and parasitology, botany,
+            entomology, meteorology, biotechnology, bioinformatics, and
+            scientific imaging.
           </p>
           <details class="profile-details">
             <summary>Expand research interests</summary>
@@ -211,9 +254,9 @@
         </div>
         <div class="profile-section-content">
           <p>
-            An overview of my undergraduate and independent research interests,
-            including salmon health, marine biology, Pacific trade winds, and
-            migratory bird patterns.
+            Undergraduate research on <em>Ichthyophonus</em> infection in Yukon
+            River Chinook salmon, plus independent studies of the Garibaldi,
+            Pacific trade winds, and migratory bird patterns.
           </p>
           <details class="profile-details">
             <summary>Expand research experience</summary>
@@ -256,9 +299,9 @@
         </div>
         <div class="profile-section-content">
           <p>
-            An overview of the software, technical abilities, research methods,
-            and practical skills I am developing through coursework,
-            independent study, and undergraduate research.
+            QuPath and R at an introductory level, digital microscopy and
+            histological image examination, scientific literature review and
+            writing, and marine mechanical maintenance.
           </p>
           <details class="profile-details">
             <summary>Expand methods and skills</summary>
@@ -307,7 +350,7 @@
           <h2 id="cv-title">Academic CV</h2>
         </div>
         <div class="profile-section-content">
-          <p>My current academic CV is available as a PDF.</p>
+          <p>My current academic CV, available as a PDF download.</p>
           <details class="profile-details">
             <summary>Open CV download</summary>
             <div class="profile-details-content">
@@ -329,9 +372,9 @@
         </div>
         <div class="profile-section-content">
           <p>
-            Contact information for academic inquiries, research collaborations,
-            professional networking, and opportunities in the biological
-            sciences and biotechnology.
+            Email crelia@alaska.edu for research opportunities, mentorship, and
+            collaboration. Affiliated with the University of Alaska Fairbanks;
+            based in McKinney, Texas.
           </p>
           <details class="profile-details">
             <summary>Expand contact details</summary>
@@ -374,7 +417,7 @@
         <span>The Natural Inquiry</span>
       </a>
       <p>Made for curiosity. <span id="current-year"></span></p>
-      <a class="back-to-top" href="index.html#top">Back to top ↑</a>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>

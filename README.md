@@ -48,7 +48,7 @@ favicon.svg                       Browser tab icon
    ```js
    {
      title: "Field Notes",
-     type: "Essay",            // Essay, Research, or Notes
+     type: "Essay",            // Essay or Research
      year: 2026,               // optional, but recommended
      description: "One or two sentences about the piece.",
      url: "writing/field-notes.html"
@@ -101,7 +101,6 @@ A separate React dashboard and AWS Amplify backend, for drafting and publishing 
 
 ## Content still to finish
 
-- `writing/birds-as-neighbors.html` is a **hypothetical sample essay** used for the design, not real work. Replace or remove it.
 - The research pages `garibaldi.html`, `migratory-birds.html`, and `pacific-trade-winds.html` are short **mockups** awaiting full project details.
 - In `natural-inquiry-index-data.js`, "The Choice to Sail Away" and "Seaweed Made Simple" have no `year`, and "The Choice to Sail Away" needs a real description.
 

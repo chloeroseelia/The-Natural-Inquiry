@@ -1,4 +1,4 @@
-// Add published pieces here. Each entry's type should be Essay, Research, or Notes.
+// Add published pieces here. Each entry's type should be Essay or Research.
 const writings = naturalInquiryWritings;
 
 const writingList = document.querySelector("#writing-list");
