@@ -214,6 +214,15 @@ h1 em {
   line-height: 1.8;
 }
 
+.intro-byline {
+  max-width: 480px;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -777,6 +786,82 @@ a:focus-visible {
 .profile-contact-list a {
   color: var(--accent);
   text-underline-offset: 3px;
+}
+
+.profile-glance {
+  max-width: 920px;
+  margin: 0 auto 58px;
+  padding: 24px 28px;
+  border: 1px solid rgba(216, 210, 194, 0.9);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(252, 250, 245, 0.88), rgba(241, 237, 227, 0.76));
+  box-shadow: 0 5px 18px rgba(58, 57, 42, 0.035);
+}
+
+.profile-glance .eyebrow {
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.profile-glance-list {
+  display: grid;
+  margin: 0;
+}
+
+.profile-glance-list div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-glance-list div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.profile-glance-list div:last-child {
+  padding-bottom: 0;
+}
+
+.profile-glance-list dt {
+  padding-top: 3px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profile-glance-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.profile-glance-list dd > a:not(.profile-download) {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.profile-glance-note {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.profile-glance .profile-download {
+  margin-top: 0;
+  padding: 7px 13px;
+  color: var(--ink);
+}
+
+.profile-glance .profile-download:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .article-main {
@@ -1455,6 +1540,17 @@ a:focus-visible {
 
   .profile-section-label h2 {
     font-size: 22px;
+  }
+
+  .profile-glance {
+    margin-bottom: 41px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .profile-glance-list div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .article-main {

@@ -124,14 +124,6 @@ const naturalInquiryWritings = [
     type: "Essay",
     description: "A student-focused exploration of seaweed as a sustainable food source, paired with quick, affordable recipes.",
     url: "writing/seaweed-made-simple.html"
-  },
-  {
-    title: "Birds as Neighbors: Learning to Notice the Living World",
-    type: "Essay",
-    year: 2026,
-    description: "A sample essay about everyday encounters with birds and the practice of paying attention.",
-    url: "writing/birds-as-neighbors.html",
-    status: "Sample placeholder"
   }
 ];
 

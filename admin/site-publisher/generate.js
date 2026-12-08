@@ -50,7 +50,7 @@ ${GENERATED_MARKER}
     <script src="../natural-inquiry-subject-links.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="top">
       <a class="wordmark" href="../index.html" aria-label="The Natural Inquiry home">
         <span class="wordmark-mark" aria-hidden="true">N</span>
         <span>The Natural Inquiry</span>
@@ -82,7 +82,7 @@ ${GENERATED_MARKER}
         <span>The Natural Inquiry</span>
       </a>
       <p>Made for curiosity. <span id="current-year"></span></p>
-      <a class="back-to-top" href="../index.html#top">Back to top ↑</a>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
     </footer>
     <script>document.querySelector("#current-year").textContent = new Date().getFullYear();</script>
   </body>
