@@ -21,7 +21,7 @@
   --accent: #4d6a51;
   --grid-major: rgba(77, 106, 81, 0.22);
   --grid-minor: rgba(77, 106, 81, 0.1);
-  --tagbg: rgba(231, 228, 214, 0.92);
+  --tagbg: rgba(231, 228, 214, 0.96);
   --shadow-lift: 0 16px 32px rgba(43, 38, 32, 0.16);
 
   /* Legacy names, mapped onto the new system */
@@ -1277,6 +1277,7 @@ main {
 /* ---------- Footer easter egg ---------- */
 
 .footer-genome {
+  position: relative;
   display: inline-block;
   margin-top: 10px;
   border-bottom: 1px dotted var(--line2);
@@ -1284,6 +1285,13 @@ main {
   font-family: var(--mono);
   font-size: 12px;
   text-decoration: none;
+}
+
+/* A taller tap area without moving the dotted underline. */
+.footer-genome::after {
+  position: absolute;
+  inset: -12px 0;
+  content: "";
 }
 
 .footer-genome:hover {
@@ -1656,6 +1664,14 @@ a.profile-item-title:hover {
 .profile-contact-list a {
   color: var(--accent);
   text-underline-offset: 3px;
+}
+
+/* Contact links: a 44px tap area that doesn't change the layout. */
+.profile-glance-list dd > a:not(.profile-download),
+.profile-contact-list a {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
 }
 
 /* =========================================================================
