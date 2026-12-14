@@ -95,5 +95,24 @@ if (homeNavigation) {
   updateFloatingNavigation();
 }
 
+// Index card: "{fields} fields · {subjects} subjects", counted from the Index data.
+const indexStats = document.querySelector("#index-stats");
+if (indexStats && typeof naturalInquiryIndexCategories !== "undefined") {
+  const fieldCount = naturalInquiryIndexCategories.length;
+  const subjectCount = naturalInquiryIndexCategories.reduce(
+    (total, category) => total + (category.subjects?.length ?? 0),
+    0
+  );
+  indexStats.textContent = `${fieldCount} fields · ${subjectCount} subjects`;
+}
+
+// Footer easter egg, filled from site-genome.js when it is loaded.
+const footerGenome = document.querySelector("#footer-genome");
+const siteGenome = window.naturalInquirySiteGenome;
+if (footerGenome && siteGenome && siteGenome.length) {
+  footerGenome.textContent = `site genome: ${siteGenome.length.toLocaleString("en-US")} bp · ${siteGenome.gc}% GC ↗`;
+  footerGenome.hidden = false;
+}
+
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 renderWritings();

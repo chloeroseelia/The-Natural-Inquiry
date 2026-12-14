@@ -6,6 +6,7 @@
     <meta name="description" content="Explore scientific disciplines and subjects in The Natural Inquiry Index.">
     <meta name="theme-color" content="#e7e4d6">
     <title>The Natural Inquiry Index</title>
+    <script>try{var t=localStorage.getItem("ni-theme");if(t!=="night"&&t!=="day"){t=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
@@ -23,6 +24,7 @@
     <script src="natural-inquiry-published-entries.js" defer></script>
     <script src="natural-inquiry-index-data.js" defer></script>
     <script src="natural-inquiry-index.js" defer></script>
+    <script src="theme.js" defer></script>
   </head>
   <body>
     <header class="site-header" id="top">
@@ -38,6 +40,11 @@
         <a href="lab.html">Lab</a>
         <a href="index.html#about">About</a>
         <a class="nav-github" href="https://github.com/chloeroseelia">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="theme-toggle-label" aria-hidden="true">Night</span>
+          <span class="visually-hidden">Night mode</span>
+        </button>
       </nav>
     </header>
 
