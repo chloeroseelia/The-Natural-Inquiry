@@ -88,3 +88,13 @@ The workflow publishes only the public site files:
 Anything else in the repository, such as `docs/`, is never served. A new file in another folder won't appear on the site unless the workflow's list is updated.
 
 Pieces published from the editorial dashboard are deployed by a second workflow, `.github/workflows/publish-content.yml`, which commits the new pages and then runs the same deployment.
+
+## Site genome
+
+The commit grid and "site genome" on the Lab page, and the genome line in the homepage footer, read from `site-genome.js`. The deploy workflow rebuilds it from the git history on every deploy, so the live numbers stay current. To refresh the copy in the repository (for a local preview, say), run this from the repository root:
+
+```
+node tools/build-site-genome.mjs
+```
+
+It needs the full git history. `tools/` is not deployed.

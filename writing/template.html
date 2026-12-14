@@ -4,11 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="[Add a concise description of this writing.]">
-    <meta name="theme-color" content="#f7f5ee">
+    <meta name="theme-color" content="#e7e4d6">
     <title>[Publication title] — The Natural Inquiry</title>
+    <script>try{var t=localStorage.getItem("ni-theme");if(t!=="night"&&t!=="day"){t=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
     <link rel="stylesheet" href="../styles.css">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="article">
@@ -25,6 +26,7 @@
         document.querySelector("#current-year").textContent = new Date().getFullYear();
       });
     </script>
+    <script src="../theme.js" defer></script>
   </head>
   <body>
     <header class="site-header" id="top">
@@ -37,7 +39,14 @@
         <a href="../writing-showcase.html">Showcase</a>
         <a href="../profile.html">Profile</a>
         <a href="../natural-inquiry-index.html">Index</a>
+        <a href="../lab.html">Lab</a>
         <a href="../index.html#about">About</a>
+        <a class="nav-github" href="https://github.com/chloeroseelia">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="theme-toggle-label" aria-hidden="true">Night</span>
+          <span class="visually-hidden">Night mode</span>
+        </button>
       </nav>
     </header>
 
@@ -97,12 +106,12 @@
     </main>
 
     <footer class="site-footer">
-      <a class="wordmark footer-wordmark" href="../index.html">
-        <span class="wordmark-mark" aria-hidden="true">N</span>
-        <span>The Natural Inquiry</span>
-      </a>
-      <p>Made for curiosity. <span id="current-year"></span></p>
+      <div class="footer-main">
+        <p class="footer-tagline">Made for curiosity.</p>
+        <p class="footer-topics">Biology · Weather science · Data</p>
+      </div>
       <a class="back-to-top" href="#top">Back to top ↑</a>
+      <span id="current-year" hidden></span>
     </footer>
   </body>
 </html>

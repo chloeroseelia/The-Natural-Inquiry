@@ -41,6 +41,8 @@ jobs:
           # older commit the dispatch started from.
           ref: main
           path: site
+          # Full history, so the site genome counts every commit.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Stage allowlisted public files
@@ -59,6 +61,12 @@ jobs:
           test -f _public/index.html || { echo "index.html is missing from the staged site"; exit 1; }
           find _public -type l -print -quit | grep -q . && { echo "Refusing to deploy symlinks"; exit 1; } || true
           echo "Staged $(find _public -type f | wc -l) files."
+
+      - name: Refresh the site genome from git history
+        run: |
+          set -euo pipefail
+          cd site
+          node tools/build-site-genome.mjs ../_public/site-genome.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
