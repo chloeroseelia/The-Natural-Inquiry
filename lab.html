@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Lab: little experiments Chloe Elia builds for fun while learning the tools, from counting cells to giving this website DNA.">
+    <meta name="theme-color" content="#e7e4d6">
+    <title>The Lab — The Natural Inquiry</title>
+    <script>try{var t=localStorage.getItem("ni-theme");if(t!=="night"&&t!=="day"){t=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://chloeroseelia.github.io/The-Natural-Inquiry/lab.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Natural Inquiry">
+    <meta property="og:title" content="The Lab — The Natural Inquiry">
+    <meta property="og:description" content="Little experiments built for fun while learning the tools.">
+    <meta property="og:url" content="https://chloeroseelia.github.io/The-Natural-Inquiry/lab.html">
+    <meta property="og:image" content="https://chloeroseelia.github.io/The-Natural-Inquiry/images/og-image.jpg">
+    <meta property="og:image:alt" content="A spiral ammonite fossil embedded in pale stone.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="theme.js" defer></script>
+    <script src="lab-nuclei.js" defer></script>
+    <script src="lab.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="wordmark" href="index.html" aria-label="The Natural Inquiry home">
+        <span class="wordmark-mark" aria-hidden="true">N</span>
+        <span>The Natural Inquiry</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#archive">Archive</a>
+        <a href="writing-showcase.html">Showcase</a>
+        <a href="profile.html">Profile</a>
+        <a href="natural-inquiry-index.html">Index</a>
+        <a href="lab.html" aria-current="page">Lab</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-github" href="https://github.com/chloeroseelia">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="theme-toggle-label" aria-hidden="true">Night</span>
+          <span class="visually-hidden">Night mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="lab-main home-main">
+      <div class="graph-paper">
+        <div class="lab wrap">
+          <a class="lab-back" href="index.html">← back to the notebook</a>
+
+          <div class="lab-head">
+            <h1>The <em>Lab</em></h1>
+            <p class="section-label">a playground, not a publication</p>
+          </div>
+
+          <p class="lab-intro">
+            My tinkering bench. Little experiments I build for fun while I learn the tools,
+            using free sample data and my own website. Nothing here is research results;
+            it’s just me poking at things to see what happens.
+          </p>
+
+          <div class="lab-tools">
+            <span class="lab-tools-label">toys on the bench</span>
+            <ul class="lab-chips" aria-label="Tools">
+              <li>QuPath</li>
+              <li>Python</li>
+              <li>Biopython</li>
+              <li>scikit-image</li>
+              <li>HTML · CSS · JavaScript</li>
+              <li>GitHub Actions</li>
+              <li>React + Vite</li>
+            </ul>
+          </div>
+
+          <section class="lab-card experiment-cells" aria-labelledby="cells-title">
+            <div class="cell-viewer">
+              <div class="cell-viewer-stage" id="cell-stage">
+                <img
+                  src="images/lab-tissue.jpg"
+                  alt="Microscope image of colonic glands: brown DAB staining for the FHL2 protein, with blue hematoxylin-stained nuclei in the surrounding tissue."
+                  width="512"
+                  height="512"
+                >
+                <svg class="cell-overlay" id="cell-overlay" viewBox="0 0 512 512" aria-hidden="true">
+                  <path class="layer-dab" id="layer-dab" hidden/>
+                  <g class="layer-negative" id="layer-negative"></g>
+                  <g class="layer-positive" id="layer-positive"></g>
+                </svg>
+              </div>
+              <div class="cell-zoom">
+                <button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button>
+                <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              </div>
+              <span class="cell-zoom-chip" id="zoom-chip" aria-live="polite">1× · 512 px field</span>
+            </div>
+
+            <div class="experiment-text">
+              <p class="section-label">experiment 01 · just for fun</p>
+              <h2 class="experiment-title" id="cells-title">Can a computer <em>count cells?</em></h2>
+              <p class="experiment-copy">
+                I grabbed a free sample slide (some colon tissue, nothing to do with my own work)
+                and taught Python to pull apart the brown and blue stains and circle every nucleus
+                it could find. Flip the layers on and off and judge how it did. It’s not perfect,
+                and that’s half the fun.
+              </p>
+              <div class="layer-toggles" role="group" aria-label="Overlay layers">
+                <button class="layer-toggle" type="button" data-layer="negative" aria-pressed="true">
+                  <span class="layer-swatch swatch-negative" aria-hidden="true"></span>
+                  <span class="layer-name">Nuclei, DAB-negative</span>
+                  <span class="layer-count" data-count="negative">327</span>
+                </button>
+                <button class="layer-toggle" type="button" data-layer="positive" aria-pressed="true">
+                  <span class="layer-swatch swatch-positive" aria-hidden="true"></span>
+                  <span class="layer-name">Nuclei, DAB-positive</span>
+                  <span class="layer-count" data-count="positive">372</span>
+                </button>
+                <button class="layer-toggle" type="button" data-layer="dab" aria-pressed="false">
+                  <span class="layer-swatch swatch-dab" aria-hidden="true"></span>
+                  <span class="layer-name">DAB-stained area</span>
+                  <span class="layer-count" data-count="dab">51.6%</span>
+                </button>
+              </div>
+              <p class="cell-total" id="cell-total">Python’s count: 699 nuclei · 53% in the brown</p>
+              <p class="experiment-credit">
+                Sample image: Center for Microscopy and Molecular Imaging, via scikit-image
+                (no known copyright restrictions). Quick and unvalidated: a toy, not a result.
+              </p>
+            </div>
+          </section>
+
+          <section class="lab-card experiment-genome" id="experiment-genome" aria-labelledby="genome-title" hidden>
+            <div class="experiment-text">
+              <p class="section-label">experiment 02 · completely useless, very fun</p>
+              <h2 class="experiment-title" id="genome-title">What if my website <em>had DNA?</em></h2>
+              <p class="experiment-copy">
+                Every time I save a change to this site, Git stamps it with a random-looking ID.
+                I turned those IDs into A, C, G and T, so the site grows a little more DNA every
+                time I work on it.
+              </p>
+            </div>
+
+            <div class="genome-panels">
+              <div class="genome-panel">
+                <div class="genome-panel-head">
+                  <span>commit activity</span>
+                  <span class="genome-panel-meta" id="grid-meta"></span>
+                </div>
+                <div class="commit-grid" id="commit-grid" role="img"></div>
+                <div class="commit-legend" aria-hidden="true">
+                  less
+                  <span class="commit-cell level-0"></span>
+                  <span class="commit-cell level-1"></span>
+                  <span class="commit-cell level-2"></span>
+                  <span class="commit-cell level-3"></span>
+                  <span class="commit-cell level-4"></span>
+                  more
+                </div>
+              </div>
+
+              <div class="genome-panel" id="genome">
+                <div class="genome-panel-head">
+                  <span>the site’s genome</span>
+                  <span class="genome-panel-meta" id="genome-meta"></span>
+                </div>
+                <div class="genome-stats">
+                  <span><strong id="genome-length"></strong> bp</span>
+                  <span><strong id="genome-gc"></strong> GC</span>
+                  <span><strong id="genome-recent"></strong> bp in 30 days</span>
+                </div>
+                <p class="genome-sequence" id="genome-sequence"></p>
+                <p class="genome-recipe">
+                  The recipe: each ID is 160 bits, read two at a time (00 = A, 01 = C, 10 = G,
+                  11 = T), so every save adds 80 letters. Does it mean anything? Nope. Is it a
+                  genome? Technically, kind of.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="dna-ticker" aria-hidden="true">
+        <div class="dna-ticker-track">
+          <span class="dna-ticker-run"><span class="dna-ticker-label">NC_006927.1 · <i>Megaptera novaeangliae</i> · humpback whale mitochondrion ▸ </span>GTTAATGTAG CTTAAACACT CACAAAGCAA GACACTGAAA ATGTCTAGAT GGGTCTAATC AACCCCATTG ACATTAGAGG TTTGGTCCCA GCCTTCCTAT TAGTTCTTAA CAGACTTACA CATGCAAGCA TCCACATCCC AGTGAGAACG CCCTCTAAAT CACAAAGATC AAAAGGAGCG </span><span class="dna-ticker-run"><span class="dna-ticker-label">NC_006927.1 · <i>Megaptera novaeangliae</i> · humpback whale mitochondrion ▸ </span>GTTAATGTAG CTTAAACACT CACAAAGCAA GACACTGAAA ATGTCTAGAT GGGTCTAATC AACCCCATTG ACATTAGAGG TTTGGTCCCA GCCTTCCTAT TAGTTCTTAA CAGACTTACA CATGCAAGCA TCCACATCCC AGTGAGAACG CCCTCTAAAT CACAAAGATC AAAAGGAGCG </span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <p class="footer-tagline">Made for curiosity.</p>
+        <p class="footer-topics">Biology · Weather science · Data</p>
+      </div>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

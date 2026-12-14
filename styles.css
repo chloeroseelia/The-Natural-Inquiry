@@ -2538,6 +2538,486 @@ a.profile-item-title:hover {
 }
 
 /* =========================================================================
+   The Lab
+   ========================================================================= */
+
+.lab {
+  padding-top: 56px;
+  padding-bottom: 104px;
+}
+
+.lab-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.lab-back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.lab-head h1 {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 0.95;
+}
+
+.lab-intro {
+  max-width: 640px;
+  margin: 0 0 36px;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.lab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 28px;
+}
+
+.lab-tools-label {
+  color: var(--label);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.lab-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.lab-card + .lab-card {
+  margin-top: 24px;
+}
+
+.lab-card[hidden] {
+  display: none;
+}
+
+.experiment-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.experiment-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.experiment-copy {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ---------- Experiment 01 ---------- */
+
+.experiment-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+.experiment-cells .experiment-text {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+
+.cell-viewer {
+  position: relative;
+  min-width: 0;
+  max-width: 560px;
+  flex: 1 1 480px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  background: #d9d4c4;
+}
+
+.cell-viewer-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform 0.35s ease;
+}
+
+.cell-viewer-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cell-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-negative {
+  fill: none;
+  stroke: #1f6fb2;
+  stroke-width: 1.3;
+}
+
+.layer-positive {
+  fill: none;
+  stroke: #e07b00;
+  stroke-width: 1.3;
+}
+
+.layer-dab {
+  fill: rgba(199, 154, 46, 0.22);
+  stroke: #9a6b10;
+  stroke-width: 1.2;
+}
+
+.cell-overlay [hidden] {
+  display: none;
+}
+
+.cell-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.cell-zoom button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(43, 38, 32, 0.82);
+  color: #f1efe4;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cell-zoom button:disabled {
+  color: rgba(241, 239, 228, 0.45);
+  cursor: default;
+}
+
+.cell-zoom button:focus-visible {
+  outline-color: var(--gold);
+}
+
+.cell-zoom-chip {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(43, 38, 32, 0.82);
+  color: #f1efe4;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.layer-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.layer-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 15px;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.layer-toggle:hover {
+  border-color: var(--ink);
+}
+
+.layer-toggle[aria-pressed="true"] {
+  background: var(--bg);
+}
+
+.layer-name {
+  flex-grow: 1;
+}
+
+.layer-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.layer-count[data-state="on"]::after {
+  content: " · on";
+  content: " · on" / "";
+}
+
+.layer-count[data-state="off"]::after {
+  content: " · off";
+  content: " · off" / "";
+}
+
+.layer-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.swatch-negative {
+  border: 2px solid #1f6fb2;
+}
+
+.swatch-positive {
+  border: 2px solid #e07b00;
+}
+
+.swatch-dab {
+  border: 1px solid #9a6b10;
+  border-radius: 3px;
+  background: rgba(199, 154, 46, 0.4);
+}
+
+.layer-toggle[aria-pressed="false"] .layer-swatch {
+  opacity: 0.45;
+}
+
+.cell-total {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.experiment-credit {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Experiment 02 ---------- */
+
+.experiment-genome {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.genome-panels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.genome-panel {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 440px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  scroll-margin-top: 24px;
+}
+
+.genome-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.genome-panel-meta {
+  color: var(--label);
+}
+
+/* Commit grid shades: 0 / 1 / 2 / 3–4 / 5+ commits */
+.commit-grid {
+  --shade-0: #dcdbca;
+  --shade-1: #c8d3ad;
+  --shade-2: #a7b88a;
+  --shade-3: #6f8f72;
+  --shade-4: #3f5a44;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  gap: 2px;
+}
+
+.commit-legend {
+  --shade-0: #dcdbca;
+  --shade-1: #c8d3ad;
+  --shade-2: #a7b88a;
+  --shade-3: #6f8f72;
+  --shade-4: #3f5a44;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+html[data-theme="night"] .commit-grid,
+html[data-theme="night"] .commit-legend {
+  --shade-0: #262a22;
+  --shade-1: #3f5a44;
+  --shade-2: #6f8f72;
+  --shade-3: #a7b88a;
+  --shade-4: #d4e0bf;
+}
+
+.commit-cell {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  background: var(--shade-0);
+}
+
+.commit-legend .commit-cell {
+  width: 11px;
+  height: 11px;
+}
+
+.commit-cell.level-1 {
+  background: var(--shade-1);
+}
+
+.commit-cell.level-2 {
+  background: var(--shade-2);
+}
+
+.commit-cell.level-3 {
+  background: var(--shade-3);
+}
+
+.commit-cell.level-4 {
+  background: var(--shade-4);
+}
+
+.genome-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.genome-stats strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.genome-sequence {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  word-spacing: 0.3em;
+}
+
+.genome-recipe {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .lab {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .lab-card {
+    padding: 20px;
+  }
+
+  .cell-viewer {
+    flex-basis: 100%;
+  }
+
+  .genome-panel {
+    padding: 18px;
+  }
+
+  .commit-grid .is-older {
+    display: none;
+  }
+}
+
+/* =========================================================================
    Responsive
    ========================================================================= */
 
